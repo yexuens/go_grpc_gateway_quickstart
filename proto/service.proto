@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package learn_grpc;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "./;learn_grpc";
+
+service Greeter {
+  rpc SayHello(HelloRequest) returns (HelloReply) {
+    option (google.api.http) = {
+      get: "/v1/hello2/{name}"
+    };
+  }
+}
+
+enum MessageType {
+  TEXT = 0;
+  IMAGE = 1;
+  AUDIO = 2;
+}
+
+message HelloRequest {
+  string name = 1;
+  MessageType messageType = 2;
+}
+
+message HelloReply {
+  string message = 1;
+  google.protobuf.Timestamp sendAt = 2;
+}
