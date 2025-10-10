@@ -1,0 +1,6 @@
+/proto/gen/proto/**.pb.go
+/proto/gen/proto/**.pb.gw.go
+/third_party
+/.idea
+/proto/docs
+/tmp

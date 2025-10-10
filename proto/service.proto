@@ -10,7 +10,7 @@ option go_package = "./;learn_grpc";
 service Greeter {
   rpc SayHello(HelloRequest) returns (HelloReply) {
     option (google.api.http) = {
-      get: "/v1/hello2/{name}"
+      get: "/v1/hello/{name}"
     };
   }
 }

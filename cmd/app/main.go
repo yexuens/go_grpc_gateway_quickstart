@@ -2,8 +2,7 @@ package main
 
 import (
 	"context"
-	"learn_grpc/internal/grpcservice"
-	"learn_grpc/internal/grpcservice/gateway"
+	"learn_grpc/internal/infra/server"
 	"log"
 
 	"go.uber.org/fx"
@@ -11,8 +10,8 @@ import (
 
 func main() {
 	fx.New(
-		grpcservice.Module,
-		gateway.Module,
+		server.GRPCGatewayModule,
+		server.GRPCServiceModule,
 		fx.Invoke(registerHooks),
 	).Run()
 }

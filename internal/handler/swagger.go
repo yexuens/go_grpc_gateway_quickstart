@@ -11,7 +11,7 @@ import (
 
 func ServeSwagger(w http.ResponseWriter, r *http.Request) {
 
-	const swaggerFile = "docs/learn_grpc.swagger.json"
+	const swaggerFile = "proto/docs/learn_grpc.swagger.json"
 
 	if _, err := os.Stat(swaggerFile); os.IsNotExist(err) {
 		http.Error(w, "Swagger file not found. Did you run protoc?", http.StatusNotFound)
@@ -41,4 +41,9 @@ func ServeDocs(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		return
 	}
+}
+
+func RegisterSwaggerHandler(httpMux *http.ServeMux) {
+	httpMux.HandleFunc("/swagger.json", ServeSwagger)
+	httpMux.HandleFunc("/docs", ServeDocs)
 }

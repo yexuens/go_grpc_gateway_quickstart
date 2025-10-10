@@ -2,7 +2,7 @@ package service
 
 import (
 	"context"
-	gw "learn_grpc/proto"
+	gw "learn_grpc/proto/gen/proto"
 	"log"
 	"time"
 

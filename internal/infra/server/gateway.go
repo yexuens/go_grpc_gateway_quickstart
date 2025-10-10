@@ -1,4 +1,4 @@
-package gateway
+package server
 
 import (
 	"context"
@@ -79,10 +79,3 @@ func NewHTTPGateway(lc fx.Lifecycle, in GatewayIn) error {
 
 	return nil
 }
-
-var Module = fx.Module(
-	"gateway",
-	fx.Provide(handler.NewHTTPMux),
-	fx.Provide(handler.NewGatewayMux),
-	fx.Invoke(NewHTTPGateway),
-)

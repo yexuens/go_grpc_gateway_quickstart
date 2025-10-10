@@ -2,7 +2,7 @@ package handler
 
 import (
 	"context"
-	gw "learn_grpc/proto"
+	gw "learn_grpc/proto/gen/proto"
 	"net/http"
 
 	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
@@ -18,8 +18,7 @@ func HeaderMatcher(key string) (string, bool) {
 
 func NewHTTPMux() *http.ServeMux {
 	mux := http.NewServeMux()
-	mux.HandleFunc("/swagger.json", ServeSwagger)
-	mux.HandleFunc("/docs", ServeDocs)
+	RegisterSwaggerHandler(mux)
 	return mux
 }
 

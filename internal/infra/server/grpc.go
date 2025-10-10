@@ -1,8 +1,10 @@
-package grpcservice
+package server
 
 import (
 	"context"
 	"errors"
+	"learn_grpc/internal/app/service"
+	gw "learn_grpc/proto/gen/proto" // 替换为您自己的模块路径
 	"log"
 	"net"
 
@@ -11,6 +13,20 @@ import (
 )
 
 const GrpcPort = ":8081"
+
+type Server struct {
+	hsvc *service.HelloService
+}
+
+func NewServer() *Server {
+	return &Server{
+		hsvc: &service.HelloService{},
+	}
+}
+
+func RegisterServer(s *grpc.Server, server *Server) {
+	gw.RegisterGreeterServer(s, server.hsvc)
+}
 
 // ServerOut 结构体用于向其他模块提供依赖
 type ServerOut struct {
@@ -57,10 +73,3 @@ func NewGRPCServer(lifecycle fx.Lifecycle, server *Server) ServerOut {
 		GRPCAddr:   "localhost" + GrpcPort, // 暴露地址
 	}
 }
-
-// Module 是 gRPC HelloService 的 Fx 模块
-var Module = fx.Module(
-	"grpcservice",
-	fx.Provide(NewServer),
-	fx.Provide(NewGRPCServer),
-)

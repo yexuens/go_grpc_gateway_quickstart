@@ -1,0 +1,35 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+
+cmd = "./scripts/gen.sh ; go build -o ./tmp/app.exe cmd/app/main.go"
+
+bin = "tmp\\app.exe"
+
+# 监听所有 Go 文件
+include_ext = ["go", "proto"]
+# 排除这些目录的监听
+exclude_dir = ["tmp", 'third_party', 'proto\gen', 'proto\docs']
+# 监听这些目录下的文件变化
+include_dir = []
+
+# 不监听这些文件
+exclude_file = []
+# 文件变化后延迟多少毫秒触发重载
+delay = 1000 # 1s
+
+[log]
+# 显示日志时间
+time = true
+
+[color]
+# 自定义日志颜色
+main = "magenta"
+watcher = "cyan"
+build = "yellow"
+runner = "green"
+
+[misc]
+# 退出时删除 tmp 目录下的编译文件
+clean_on_exit = true
