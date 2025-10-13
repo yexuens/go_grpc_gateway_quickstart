@@ -3,7 +3,7 @@ package server
 import (
 	"context"
 	"errors"
-	"learn_grpc/internal/app/service"
+	"learn_grpc/internal/app/user"
 	gw "learn_grpc/proto/gen/proto" // 替换为您自己的模块路径
 	"log"
 	"net"
@@ -15,17 +15,17 @@ import (
 const GrpcPort = ":8081"
 
 type Server struct {
-	hsvc *service.HelloService
+	usv *user.UserService
 }
 
-func NewServer() *Server {
+func NewServer(usv *user.UserService) *Server {
 	return &Server{
-		hsvc: &service.HelloService{},
+		usv: usv,
 	}
 }
 
 func RegisterServer(s *grpc.Server, server *Server) {
-	gw.RegisterGreeterServer(s, server.hsvc)
+	gw.RegisterUserServiceServer(s, server.usv)
 }
 
 // ServerOut 结构体用于向其他模块提供依赖

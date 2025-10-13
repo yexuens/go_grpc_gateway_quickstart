@@ -33,5 +33,6 @@ func RegisterGatewayHandler(httpMux *http.ServeMux, gatewayMux *runtime.ServeMux
 }
 
 func RegisterGateway(ctx context.Context, gatewayMux *runtime.ServeMux, conn *grpc.ClientConn) error {
-	return gw.RegisterGreeterHandler(ctx, gatewayMux, conn)
+	err := gw.RegisterUserServiceHandler(ctx, gatewayMux, conn)
+	return err
 }

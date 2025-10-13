@@ -34,7 +34,7 @@ func NewHTTPGateway(lc fx.Lifecycle, in GatewayIn) error {
 	// 1. 创建 gRPC 客户端连接 (预热连接)
 	opts := []grpc.DialOption{grpc.WithTransportCredentials(insecure.NewCredentials())}
 	log.Println("Establishing gRPC client connection to:", in.GRPCAddr)
-	conn, err := grpc.DialContext(ctx, in.GRPCAddr, opts...)
+	conn, err := grpc.NewClient(in.GRPCAddr, opts...)
 	if err != nil {
 		return err
 	}

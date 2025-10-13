@@ -3,30 +3,38 @@ syntax = "proto3";
 package learn_grpc;
 
 import "google/api/annotations.proto";
-import "google/protobuf/timestamp.proto";
+import "buf/validate/validate.proto";
 
 option go_package = "./;learn_grpc";
 
-service Greeter {
-  rpc SayHello(HelloRequest) returns (HelloReply) {
+
+service UserService {
+  rpc SignUp(UserSignUpRequest) returns (UserLoginReply) {
     option (google.api.http) = {
-      get: "/v1/hello/{name}"
+      post: "/v1/users"
+      body: "*"
+    };
+  }
+  rpc Login(UserLoginRequest) returns (UserLoginReply) {
+    option (google.api.http) = {
+      post: "/v1/users/login"
+      body: "*"
     };
   }
 }
 
-enum MessageType {
-  TEXT = 0;
-  IMAGE = 1;
-  AUDIO = 2;
+message UserSignUpRequest {
+  string email = 1 [(buf.validate.field).string.email = true];
+  string password = 2 [(buf.validate.field).string.min_len = 6];
 }
 
-message HelloRequest {
-  string name = 1;
-  MessageType messageType = 2;
+message UserLoginRequest {
+  string email = 1 [(buf.validate.field).string.email = true];
+  string password = 2 [(buf.validate.field).string.min_len = 6];
 }
 
-message HelloReply {
-  string message = 1;
-  google.protobuf.Timestamp sendAt = 2;
+message UserLoginReply {
+  string id = 1;
+  string email = 2;
+  string token = 3;
 }
